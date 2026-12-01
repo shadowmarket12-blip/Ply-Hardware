@@ -2322,13 +2322,6 @@ header {
   scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 12px);
 }
 
-/* =====================================================
-   FIXES (END OF FILE)
-   1) WhatsApp button stays at the very bottom corner
-   2) Bigger logo on tablet + mobile
-   3) Red scrollbar
-   ===================================================== */
-
 /* ---------- 1) WhatsApp floating button ---------- */
 .wa-float {
   position: fixed;
@@ -2385,6 +2378,9 @@ header {
     max-height: 74px;
     max-width: 200px;
   }
+  .ann {
+    font-size: 0.57rem;
+  }
 }
 
 @media (max-width: 400px) {
@@ -2427,4 +2423,22 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--red-d);
+}
+
+/*  */
+
+@media (max-width: 768px) {
+  .ann {
+    font-size: 0.6rem;
+    padding: 0.5rem 0.55rem;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+  .ann {
+    font-size: 0.52rem;
+    padding: 0.35rem 0.6rem;
+    letter-spacing: 0.01em;
+  }
 }
