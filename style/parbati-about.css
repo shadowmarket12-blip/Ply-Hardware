@@ -608,11 +608,11 @@ body.theme-dark {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: clamp(70px, 9vw, 130px) clamp(20px, 6vw, 80px);
+  padding: clamp(70px, 9vw, 50px) clamp(20px, 6vw, 50px);
   text-align: center;
   color: #fff;
   border-radius: 0;
@@ -673,7 +673,7 @@ body.theme-dark {
 .prx-cta-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2rem, 5vw, 4rem);
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.015em;
   color: #fff;

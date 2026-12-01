@@ -306,3 +306,22 @@ const WA = "918895812022";
   addEventListener("resize", kick);
   kick();
 })();
+
+// icons
+
+(function () {
+  if (document.getElementById("m-door")) return;
+  var svg =
+    '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+    '<pattern id="grain" width="14" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h14" stroke="#000" stroke-opacity=".07"/></pattern>' +
+    '<symbol id="m-door" viewBox="0 0 64 52"><rect x="18" y="3" width="28" height="46" rx="3" fill="var(--w3,#a8734a)"/><rect x="22" y="7" width="9" height="18" rx="1.5" fill="var(--w2,#c58f5a)"/><rect x="33" y="7" width="9" height="18" rx="1.5" fill="var(--w2,#c58f5a)"/><rect x="22" y="28" width="9" height="17" rx="1.5" fill="var(--w2,#c58f5a)"/><rect x="33" y="28" width="9" height="17" rx="1.5" fill="var(--w2,#c58f5a)"/><circle cx="42" cy="26" r="1.8" fill="#0e0e0e"/></symbol>' +
+    '<symbol id="m-plywood" viewBox="0 0 64 52"><rect x="8" y="30" width="48" height="9" rx="2" fill="var(--w3,#a8734a)"/><rect x="8" y="20" width="48" height="9" rx="2" fill="var(--w2,#c58f5a)"/><rect x="8" y="10" width="48" height="9" rx="2" fill="var(--w1,#e0b484)"/><rect x="8" y="10" width="48" height="9" rx="2" fill="url(#grain)"/><rect x="8" y="40" width="48" height="3" rx="1.5" fill="#0e0e0e" opacity=".2"/></symbol>' +
+    '<symbol id="m-hardware" viewBox="0 0 64 52"><rect x="9" y="14" width="22" height="24" rx="3" fill="#b9b3ad"/><rect x="33" y="14" width="22" height="24" rx="3" fill="#d7d2cd"/><rect x="28" y="11" width="8" height="30" rx="4" fill="#8f8983"/><circle cx="16" cy="21" r="2" fill="#0e0e0e"/><circle cx="16" cy="31" r="2" fill="#0e0e0e"/><circle cx="48" cy="21" r="2" fill="#0e0e0e"/><circle cx="48" cy="31" r="2" fill="#0e0e0e"/></symbol>' +
+    '<symbol id="m-laminate" viewBox="0 0 64 52"><rect x="12" y="8" width="26" height="36" rx="3" fill="var(--w3,#a8734a)" transform="rotate(-10 25 26)"/><rect x="19" y="6" width="26" height="36" rx="3" fill="var(--w2,#c58f5a)"/><rect x="26" y="8" width="26" height="36" rx="3" fill="var(--w1,#e0b484)" transform="rotate(10 39 26)"/></symbol>' +
+    '<symbol id="m-acp" viewBox="0 0 64 52"><rect x="8" y="12" width="48" height="28" rx="3" fill="#c9ced3"/><path d="M8 24 56 12v6L8 30z" fill="#fff" opacity=".45"/><rect x="8" y="36" width="48" height="4" rx="2" fill="#8f979e"/></symbol>' +
+    '<symbol id="m-cut" viewBox="0 0 64 52"><rect x="8" y="14" width="48" height="24" rx="3" fill="var(--w1,#e0b484)"/><path d="M32 8v36" stroke="#d6191f" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="8" r="3.5" fill="#d6191f"/><circle cx="32" cy="44" r="3.5" fill="#d6191f"/></symbol>' +
+    "</defs></svg>";
+  var d = document.createElement("div");
+  d.innerHTML = svg;
+  document.body.insertBefore(d.firstChild, document.body.firstChild);
+})();

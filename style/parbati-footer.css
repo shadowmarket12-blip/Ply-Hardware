@@ -1,8 +1,3 @@
-/* ============================================================
-   PARBATI PLY & HARDWARE — PREMIUM FOOTER
-   File: parbati-footer.css
-   ============================================================ */
-
 /* ---------- Design tokens ---------- */
 :root {
   --ppf-ink: #0d0b08;
@@ -69,7 +64,7 @@
 }
 .ppf img {
   display: block;
-  max-width: 100%;
+  max-width: 80%;
   height: auto;
 }
 
@@ -877,6 +872,9 @@
 
   .ppf-strip-title {
     font-size: 1.4rem;
+  }
+  .ppf img {
+    width: 30%;
   }
 }
 
