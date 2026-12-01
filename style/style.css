@@ -228,8 +228,8 @@ h2 {
   background: #141210;
   color: #e9e3dc;
   text-align: center;
-  font-size: 0.82rem;
-  padding: 0.6rem 1rem;
+  font-size: clamp(0.62rem, 1.5vw + 0.4rem, 0.82rem);
+  padding: clamp(0.45rem, 1vw, 0.6rem) clamp(0.6rem, 2vw, 1rem);
   letter-spacing: 0.02em;
 }
 .ann b {
@@ -2426,11 +2426,10 @@ html {
 }
 
 /*  */
-
 @media (max-width: 768px) {
   .ann {
-    font-size: 0.6rem;
-    padding: 0.5rem 0.55rem;
+    font-size: 0.32rem;
+    padding: 0.5rem 0.75rem;
   }
 }
 
@@ -2438,7 +2437,16 @@ html {
 @media (max-width: 480px) {
   .ann {
     font-size: 0.52rem;
-    padding: 0.35rem 0.6rem;
+    padding: 0.4rem 0.5rem;
     letter-spacing: 0.01em;
+  }
+}
+
+/* Very small phones (e.g. iPhone SE, Galaxy A series) */
+@media (max-width: 360px) {
+  .ann {
+    font-size: 0.46rem;
+    padding: 0.35rem 0.4rem;
+    letter-spacing: 0;
   }
 }
