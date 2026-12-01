@@ -289,9 +289,8 @@ html[data-theme="dark"] .dw {
   height: 100%;
   object-fit: cover;
 }
-
 /* =========================================================
-   SECTION 2 : CUSTOM MANUFACTURING
+   SECTION 2 : CUSTOM MANUFACTURING  (text + 3D image)
    ========================================================= */
 .dw-custom {
   padding: clamp(48px, 7vw, 100px) 0;
@@ -300,19 +299,19 @@ html[data-theme="dark"] .dw {
 }
 .dw-custom-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(26px, 5vw, 80px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
 }
-.dw-custom-head {
+.dw-custom-copy {
   min-width: 0;
 }
-.dw-custom-head .dw-h2 {
-  margin: 0;
+.dw-custom-copy .dw-h2 {
   position: relative;
   padding-top: 22px;
+  margin-bottom: 20px;
 }
-.dw-custom-head .dw-h2::before {
+.dw-custom-copy .dw-h2::before {
   content: "";
   position: absolute;
   left: 0;
@@ -322,15 +321,104 @@ html[data-theme="dark"] .dw {
   border-radius: 4px;
   background: var(--accent);
 }
-.dw-custom-body {
-  min-width: 0;
-  padding-left: clamp(18px, 3vw, 36px);
-  border-left: 1px solid var(--line);
-}
-.dw-custom-body .dw-text:last-child {
+.dw-custom-copy .dw-text:last-child {
   margin-bottom: 0;
 }
 
+/* ---------- 3D image ---------- */
+.dw-custom-media {
+  min-width: 0;
+}
+.dw-stage {
+  perspective: 1200px;
+  /* room for the offset layers so nothing gets clipped or overflows */
+  padding: 0 clamp(20px, 3vw, 34px) clamp(20px, 3vw, 34px) 0;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.dw-3d {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 26px;
+  background: var(--bg);
+  transform: rotateY(-12deg) rotateX(4deg);
+  transform-origin: center;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease;
+  /* stacked layers = thickness / depth */
+  box-shadow:
+    10px 10px 0 -1px var(--wood-soft),
+    20px 20px 0 -2px color-mix(in srgb, var(--wood) 45%, transparent),
+    var(--shadow);
+  animation: dw-float 6s ease-in-out infinite;
+}
+.dw-3d img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+/* soft light sweep for a glossy feel */
+.dw-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 40%
+  );
+}
+.dw-badge {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(14, 10, 7, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  transform: translateZ(40px);
+  z-index: 2;
+}
+.dw-badge::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes dw-float {
+  0%,
+  100% {
+    transform: rotateY(-12deg) rotateX(4deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(-12deg) rotateX(4deg) translateY(-8px);
+  }
+}
+
+/* straighten on hover (only on real hover devices) */
+@media (hover: hover) {
+  .dw-stage:hover .dw-3d {
+    animation: none;
+    transform: rotateY(0) rotateX(0) translateY(-4px);
+  }
+}
 /* =========================================================
    SECTION 3 : DOOR TYPES   (2 cards per row -> 1)
    ========================================================= */
